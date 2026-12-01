@@ -779,7 +779,12 @@ this.initButtons = function(mode) {
 	var dom = (<?php echo ( $params["muioverridecssmethod"] == 'shadow-dom' ? 'true' : 'false' ); ?> ? document.getElementById('wordpress_file_upload_block_$ID').dom : document);
 	if (dom.getElementById("webcam_$ID_btns_converted").value != "1") {
 		wfu_webcam_init_svginjector();
-		SVGInjector(dom.getElementById("webcam_$ID_btns"));
+		/* pass evalScripts: "never" so that no <script> inside the fetched SVG is
+		   ever executed: the plugin's own buttons SVG contains no scripts, and a
+		   document-wide id lookup (non shadow-dom mode) could otherwise resolve to
+		   an attacker-planted element placed earlier in the post, whose SVG would
+		   then run in the site origin (XSS, Patchstack report) */
+		SVGInjector(dom.getElementById("webcam_$ID_btns"), { evalScripts: "never" });
 		dom.getElementById("webcam_$ID_btns_converted").value = "1";
 		//fix for iOS devices to correctly load svgs
 		setTimeout(()=> this.updateButtonStatus("redefine"), 1000);

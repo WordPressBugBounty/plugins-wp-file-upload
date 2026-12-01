@@ -396,8 +396,13 @@ function wfu_prepare_submit_block($params, $additional_params, $occurrence_index
 	//read html output from template
 	$submit_item += wfu_read_template_output("submit", $data);
 	//initialize submit element (upload button) object properties
+	//the upload button labels come from the free-text "uploadbutton" shortcode
+	//attribute, so they are emitted as JSON-encoded Javascript string literals
+	//(wfu_json_encode_js_value) instead of being dropped between hand-written
+	//single quotes unescaped: a value containing a quote or ending in "\" would
+	//otherwise break out of the string and run as code (XSS, Patchstack report).
 	$submit_item["js"] = "GlobalData.WFU[".$data["ID"]."].submit = { ".
-		"label_default: '".$data["label"]."', ".
+		"label_default: ".wfu_json_encode_js_value($data["label"]).", ".
 		"attachClickAction: function(clickaction) { }, ".
 		"updateLabel: function(new_label) { }, ".
 		"toggle: function(status) { } ".
@@ -447,7 +452,15 @@ function wfu_prepare_webcam_block($params, $additional_params, $occurrence_index
 	$webcam_init .= "\n".'wfu_webrtc_ref.setAttribute("type", "text/javascript");';
 	$webcam_init .= "\n".'wfu_webrtc_ref.setAttribute("src", "https://webrtc.github.io/adapter/adapter-latest.js");';
 	$webcam_init .= "\n".'document.getElementById(GlobalData.WFU['.$data["ID"].'].container_id).appendChild(wfu_webrtc_ref);';
-	$webcam_init .= "\n".'var wfu_initialize_webcam_loader_'.$data["ID"].' = function() { wfu_initialize_webcam('.$data["ID"].', "'.$params["webcammode"].'", "'.$params["audiocapture"].'", "'.esc_html($params["videowidth"]).'", "'.esc_html($params["videoheight"]).'", "'.esc_html($params["videoaspectratio"]).'", "'.esc_html($params["videoframerate"]).'", "'.$params["camerafacing"].'", '.$params["maxrecordtime"].', '.( $params["webcamstartoff"] === "true" ? 'true' : 'false' ).'); }';
+	//every string argument interpolated into this hand-written inline script is
+	//emitted with wfu_json_encode_js_value() (wp_json_encode with the JSON_HEX_*
+	//flags, surrounding quotes included) instead of esc_html() - or raw text -
+	//wrapped in manual quotes: esc_html() does not escape a backslash, so a
+	//value such as videowidth ending in "\" used to escape its own closing quote
+	//and let the following argument run as code, and webcammode, audiocapture
+	//and camerafacing had no escaping at all. maxrecordtime is cast to int and
+	//the boolean flag stays a literal (XSS, Patchstack report).
+	$webcam_init .= "\n".'var wfu_initialize_webcam_loader_'.$data["ID"].' = function() { wfu_initialize_webcam('.$data["ID"].', '.wfu_json_encode_js_value($params["webcammode"]).', '.wfu_json_encode_js_value($params["audiocapture"]).', '.wfu_json_encode_js_value($params["videowidth"]).', '.wfu_json_encode_js_value($params["videoheight"]).', '.wfu_json_encode_js_value($params["videoaspectratio"]).', '.wfu_json_encode_js_value($params["videoframerate"]).', '.wfu_json_encode_js_value($params["camerafacing"]).', '.intval($params["maxrecordtime"]).', '.( $params["webcamstartoff"] === "true" ? 'true' : 'false' ).'); }';
 	$webcam_init .= "\n".'if(window.addEventListener) { window.addEventListener("load", wfu_initialize_webcam_loader_'.$data["ID"].', false); } else if(window.attachEvent) { window.attachEvent("onload", wfu_initialize_webcam_loader_'.$data["ID"].'); } else { window["onload"] = wfu_initialize_webcam_loader_'.$data["ID"].'; }';
 
 	//read html output from template
@@ -872,8 +885,14 @@ function wfu_prepare_consent_block($params, $additional_params, $occurrence_inde
 	//append additional consent parameters
 	$consent_item["js"] .= "\n\nGlobalData.WFU[".$data["ID"]."].consent.remember_consent = ".( $params["notrememberconsent"] != "true" ? "true" : "false" ).";";
 	$consent_item["js"] .= "\n\nGlobalData.WFU[".$data["ID"]."].consent.no_rejects_upload = ".( $params["consentrejectupload"] == "true" ? "true" : "false" ).";";
-	$consent_item["js"] .= "\n\nGlobalData.WFU[".$data["ID"]."].consent.consent_format = '".$params["consentformat"]."';";
-	$consent_item["js"] .= "\n\nGlobalData.WFU[".$data["ID"]."].consent.consent_question = '".$question."';";
+	//consent_format is a constrained list value and consent_question comes from
+	//the free-text "consentquestion"/"consentdisclaimer" attributes; both are
+	//emitted as JSON-encoded Javascript string literals (wfu_json_encode_js_value)
+	//instead of being dropped between hand-written single quotes: esc_html() on
+	//the question does not escape a backslash, so a value ending in "\" would
+	//otherwise escape its closing quote and run as code (XSS, Patchstack report).
+	$consent_item["js"] .= "\n\nGlobalData.WFU[".$data["ID"]."].consent.consent_format = ".wfu_json_encode_js_value($params["consentformat"]).";";
+	$consent_item["js"] .= "\n\nGlobalData.WFU[".$data["ID"]."].consent.consent_question = ".wfu_json_encode_js_value($question).";";
 
 	return $consent_item;
 }

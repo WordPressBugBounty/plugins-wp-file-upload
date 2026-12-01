@@ -1,6 +1,6 @@
 <!--  -->
 <div class="wfu-releasenotes-container">
-	<p class="wfu-releasenotes-summary"><strong>Version 5.3.2</strong> is a security release. It fixes a vulnerability that, under specific Personal Data and email notification settings, could let an unauthenticated visitor make the plugin delete files on the server, and it fixes cross-site scripting issues in userdata field labels and on the file details page of the plugin's Dashboard area. Updating is strongly recommended.</p>
+	<p class="wfu-releasenotes-summary"><strong>Version 5.3.3</strong> is a security release. It fixes a cross-site scripting issue where the values of certain uploader settings were not properly escaped in the uploader's inline Javascript, which a user with Contributor-level access could exploit to run scripts in the browser of visitors to a page containing the uploader. Updating is strongly recommended.</p>
 	<p class="wfu-releasenotes-footer">For more details about this version's changes please visit the <strong>Release Notes</strong> of the plugin's <a href="https://www.iptanus.com/wordpress-plugins/iptanus-file-upload/?utm_source=plugin&amp;utm_medium=release_notes">support page</a>.</p>
 </div>
 <!--  -->

@@ -1736,6 +1736,30 @@ function wfu_PHP_array_to_JS_object($arr) {
 }
 
 /**
+ * Encode a value as a safe Javascript string literal.
+ *
+ * This function returns a value encoded as a Javascript string literal
+ * (surrounding quotes included) for safe interpolation into hand-written inline
+ * Javascript. It must be used instead of wrapping esc_html() - or an unescaped
+ * value - in manual quotes: esc_html() does not escape a backslash, so a value
+ * ending in "\" can escape its own closing quote and let the following text run
+ * as code, and it does not neutralise a literal "<" or ">". wp_json_encode()
+ * with the JSON_HEX_* flags escapes the backslash and the <, >, &, ' and "
+ * characters, so the value cannot break out of the string or the inline
+ * <script> (XSS, Patchstack report). This is the same encoding that
+ * wfu_PHP_array_to_JS_object() uses for its string values.
+ *
+ * @since 5.3.3
+ *
+ * @param mixed $value The value to encode.
+ *
+ * @return string The value as a JSON-encoded Javascript string literal.
+ */
+function wfu_json_encode_js_value($value) {
+	return wp_json_encode( (string)$value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+}
+
+/**
  * Convert PHP Array to URL GET Params.
  *
  * This function converts an associative PHP array into GET parameters to add in

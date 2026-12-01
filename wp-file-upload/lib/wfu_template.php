@@ -2243,7 +2243,12 @@ this.initCallback = function() {
 this.initButtons = function(mode) {
 	if (document.getElementById("webcam_$ID_btns_converted").value != "1") {
 		wfu_webcam_init_svginjector();
-		SVGInjector(document.getElementById("webcam_$ID_btns"));
+		/* pass evalScripts: "never" so that no <script> inside the fetched SVG is
+		   ever executed: the plugin's own buttons SVG contains no scripts, and a
+		   document-wide id lookup could otherwise resolve to an attacker-planted
+		   element placed earlier in the post, whose SVG would then run in the
+		   site origin (XSS, Patchstack report) */
+		SVGInjector(document.getElementById("webcam_$ID_btns"), { evalScripts: "never" });
 		document.getElementById("webcam_$ID_btns_converted").value = "1";
 		//fix for iOS devices to correctly load svgs
 		setTimeout(()=> this.updateButtonStatus("redefine"), 1000);

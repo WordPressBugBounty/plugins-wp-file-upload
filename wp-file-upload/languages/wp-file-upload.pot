@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Iptanus File Upload\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 12:54+0200\n"
+"POT-Creation-Date: 2026-11-30 20:19+0200\n"
 "PO-Revision-Date: 2018-12-22 19:37+0200\n"
 "Last-Translator: nickboss <info@iptanus.com>\n"
 "Language-Team: Iptanus Team <info@iptanus.com>\n"
@@ -4354,11 +4354,11 @@ msgstr ""
 msgid "Are you sure you want to delete these files?"
 msgstr ""
 
-#: lib/wfu_constants.php:230 lib/wfu_functions.php:6737
+#: lib/wfu_constants.php:230 lib/wfu_functions.php:6761
 msgid "Bulk Actions"
 msgstr ""
 
-#: lib/wfu_constants.php:231 lib/wfu_functions.php:6741
+#: lib/wfu_constants.php:231 lib/wfu_functions.php:6765
 msgid "Apply"
 msgstr ""
 
@@ -6501,47 +6501,47 @@ msgid ""
 "policy) of the uploader shortcode."
 msgstr ""
 
-#: lib/wfu_functions.php:8150
+#: lib/wfu_functions.php:8174
 msgid "Iptanus File Upload Consent Status"
 msgstr ""
 
-#: lib/wfu_functions.php:8153
+#: lib/wfu_functions.php:8177
 msgid "Consent Status"
 msgstr ""
 
-#: lib/wfu_functions.php:8155
+#: lib/wfu_functions.php:8179
 msgid "You have given your consent to store personal data."
 msgstr ""
 
-#: lib/wfu_functions.php:8155
+#: lib/wfu_functions.php:8179
 msgid "You have denied to store personal data."
 msgstr ""
 
-#: lib/wfu_functions.php:8155
+#: lib/wfu_functions.php:8179
 msgid "You have not answered to consent yet."
 msgstr ""
 
-#: lib/wfu_functions.php:8161
+#: lib/wfu_functions.php:8185
 msgid "Change status to"
 msgstr ""
 
-#: lib/wfu_functions.php:8163
+#: lib/wfu_functions.php:8187
 msgid "No change"
 msgstr ""
 
-#: lib/wfu_functions.php:8165 lib/wfu_functions.php:8173
+#: lib/wfu_functions.php:8189 lib/wfu_functions.php:8197
 msgid "Revoke Consent"
 msgstr ""
 
-#: lib/wfu_functions.php:8166 lib/wfu_functions.php:8170
+#: lib/wfu_functions.php:8190 lib/wfu_functions.php:8194
 msgid "Clear Consent"
 msgstr ""
 
-#: lib/wfu_functions.php:8169 lib/wfu_functions.php:8174
+#: lib/wfu_functions.php:8193 lib/wfu_functions.php:8198
 msgid "Give Consent"
 msgstr ""
 
-#: lib/wfu_functions.php:8913
+#: lib/wfu_functions.php:8937
 msgid "Dismiss this notice."
 msgstr ""
 
