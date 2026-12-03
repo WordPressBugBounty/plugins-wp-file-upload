@@ -779,12 +779,22 @@ this.initButtons = function(mode) {
 	var dom = (<?php echo ( $params["muioverridecssmethod"] == 'shadow-dom' ? 'true' : 'false' ); ?> ? document.getElementById('wordpress_file_upload_block_$ID').dom : document);
 	if (dom.getElementById("webcam_$ID_btns_converted").value != "1") {
 		wfu_webcam_init_svginjector();
-		/* pass evalScripts: "never" so that no <script> inside the fetched SVG is
-		   ever executed: the plugin's own buttons SVG contains no scripts, and a
-		   document-wide id lookup (non shadow-dom mode) could otherwise resolve to
-		   an attacker-planted element placed earlier in the post, whose SVG would
-		   then run in the site origin (XSS, Patchstack report) */
-		SVGInjector(dom.getElementById("webcam_$ID_btns"), { evalScripts: "never" });
+		/* Patchstack 41749 (XSS): in non shadow-dom mode "dom" is document, and a
+		   document-wide id lookup can be shadowed by an attacker-planted
+		   <img id="webcam_$ID_btns" data-src="//attacker/x.svg"> placed earlier in
+		   the post; SVGInjector would then fetch that foreign SVG and insert it
+		   inline, and its event-handler markup runs in the site origin even with
+		   evalScripts:"never". So inject ONLY an element whose data-src/src is the
+		   plugin's own buttons URL, examining every element carrying the id (not just
+		   the first), so a foreign SVG can never be fetched or inserted. */
+		var wfu_btns_url = <?php echo wfu_json_encode_js_value(esc_url(WFU_IMAGE_MEDIA_BUTTONS)); ?>;
+		var wfu_btns_list = dom.querySelectorAll('[id="webcam_$ID_btns"]');
+		for (var wfu_i = 0; wfu_i < wfu_btns_list.length; wfu_i++) {
+			if ((wfu_btns_list[wfu_i].getAttribute("data-src") || wfu_btns_list[wfu_i].getAttribute("src")) === wfu_btns_url) {
+				SVGInjector(wfu_btns_list[wfu_i], { evalScripts: "never" });
+				break;
+			}
+		}
 		dom.getElementById("webcam_$ID_btns_converted").value = "1";
 		//fix for iOS devices to correctly load svgs
 		setTimeout(()=> this.updateButtonStatus("redefine"), 1000);

@@ -1,6 +1,6 @@
 <!--  -->
 <div class="wfu-releasenotes-container">
-	<p class="wfu-releasenotes-summary"><strong>Version 5.3.3</strong> is a security release. It fixes a cross-site scripting issue where the values of certain uploader settings were not properly escaped in the uploader's inline Javascript, which a user with Contributor-level access could exploit to run scripts in the browser of visitors to a page containing the uploader. Updating is strongly recommended.</p>
+	<p class="wfu-releasenotes-summary"><strong>Version 5.3.4</strong> is a security release. It completes the cross-site scripting fix started in 5.3.3 by closing a further way the uploader's webcam buttons graphic could be replaced with a crafted image, which a user with Contributor-level access could exploit to run scripts in the browser of visitors to a page containing the uploader. Updating is strongly recommended.</p>
 	<p class="wfu-releasenotes-footer">For more details about this version's changes please visit the <strong>Release Notes</strong> of the plugin's <a href="https://www.iptanus.com/wordpress-plugins/iptanus-file-upload/?utm_source=plugin&amp;utm_medium=release_notes">support page</a>.</p>
 </div>
 <!--  -->

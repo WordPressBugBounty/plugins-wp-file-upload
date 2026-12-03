@@ -4,7 +4,7 @@ Donate link: https://www.iptanus.com/pricing/?utm_source=wporg&utm_medium=readme
 Tags: file upload, upload form, front end upload, user uploads, webcam
 Requires at least: 3.0
 Tested up to: 7.1
-Stable tag: 5.3.3
+Stable tag: 5.3.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,9 @@ Please report security bugs found in the source code of the Iptanus File Upload 
 8. Browse and search uploaded files from the WordPress dashboard.
 
 == Changelog ==
+
+= 5.3.4 =
+* fixed a security issue, reported by AndrewN through Patchstack, where a user with Contributor-level access could cause the uploader's webcam buttons graphic to be replaced with a crafted image and run scripts in the browser of visitors to a page containing the uploader; this completes the related fix made in 5.3.3
 
 = 5.3.3 =
 * fixed a security issue, reported by AndrewN through Patchstack, where the values of several uploader settings (the webcam options, the select and upload button labels and the consent question) were not properly escaped when written into the uploader's inline Javascript, allowing a user with Contributor-level access to run scripts in the browser of visitors to a page containing the uploader
