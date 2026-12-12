@@ -3,8 +3,8 @@ Contributors: nickboss
 Donate link: https://www.iptanus.com/pricing/?utm_source=wporg&utm_medium=readme
 Tags: file upload, upload form, front end upload, user uploads, webcam
 Requires at least: 3.0
-Tested up to: 7.1
-Stable tag: 5.3.4
+Tested up to: 7.2
+Stable tag: 5.3.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,11 @@ Please report security bugs found in the source code of the Iptanus File Upload 
 8. Browse and search uploaded files from the WordPress dashboard.
 
 == Changelog ==
+
+= 5.3.5 =
+* fixed a security issue, reported by ibrahim through Patchstack, where, when the uploader was configured to store files on a remote FTP, FTPS or SFTP server, the credentials of that server could be disclosed in the uploader's response to an unauthenticated visitor
+* ensured compatibility with PHP 8.5 and tested the plugin with WordPress 7.2, by replacing deprecated language constructs (non-canonical type casts and the predefined $http_response_header variable)
+* fixed an issue where the visual editor (shortcode composer) could not be opened from an upload form that used the Material UI theme
 
 = 5.3.4 =
 * fixed a security issue, reported by AndrewN through Patchstack, where a user with Contributor-level access could cause the uploader's webcam buttons graphic to be replaced with a crafted image and run scripts in the browser of visitors to a page containing the uploader; this completes the related fix made in 5.3.3
@@ -488,187 +493,8 @@ Please report security bugs found in the source code of the Iptanus File Upload 
 * improved user check algorithm during upload, related to upload parameters array
 * corrected bug where Restricted Page Loading was working only for pages, all other post types were loading the plugin files as if there was no restriction
 
-= 4.12.2 =
-* corrected bug where files could not be downloaded in some server environments when dboption user state handler was enabled
+For the changelog of versions prior to 4.13.0, please visit the plugin's release notes page at https://www.iptanus.com/wordpress-plugins/iptanus-file-upload/
 
-= 4.12.1 =
-* corrected bug where files could not be downloaded from Dashboard / Uploaded Files page
-
-= 4.12.0 =
-* corrected bug where export data file was not deleted after download
-* corrected bug in FTP credentials configurator about double backslash (\\) issue
-* added cookies user state handler that has been integrated with dboption as 'Cookies (DBOption)' to comply with Wordpress directives not to use session
-* 'Cookies (DBOption)' user state handler has been set as the default one
-* added advanced option WFU_US_DBOPTION_BASE so that dboption can also work with session
-* added advanced option WFU_US_SESSION_LEGACY to use the old session functionality of the plugin, having session_start() in header
-* added auto-adjustment of user state handler to 'dboption' during activation (or update) of the plugin
-* bug "Error: [] cURL error 28" in Wordpress Site Health disappears when setting user state handler to 'Cookies (DBOption)' or when WFU_US_SESSION_LEGACY advanced option is false
-* added the ability to run PHP processes in queue, which is necessary for correctly handling uploads when user state handler is dboption
-
-= 4.11.2 =
-* added easier configuration of FTP Credentials (ftpinfo) attribute of the uploader shortcode
-
-= 4.11.1 =
-* corrected bug in functions wfu_manage_mainmenu() and wfu_manage_mainmenu_editor() that were echoing and not returning the generated HTML
-* added fix for compatibility with Fast Velocity Minify plugin
-
-= 4.11.0 =
-* code improved so that shortcode composer can be used by all users who can edit pages (and not only the admins)
-* added environment variable 'Show Shortcode Composer to Non-Admins' to control whether non-admin users can edit the shortcodes
-* added filtering of get_users() function in order to handle websites with many users more efficiently
-* added notification in shortcode composer if user leaves page without saving
-* corrected bug where restricted frontend loading of the plugin was not working for websites installed in localhost due to wrong calculation of request uri
-
-= 4.10.3 =
-* added the ability to move one or more files to another folder through the File Browser feature in Dashboard area of the plugin
-* improved responsiveness of shortcode composer and Main Dashboard page of the plugin
-* bug fix in wfu_revert_log_action
-
-= 4.10.2 =
-* added wordpress_file_upload_preload_check() function in main plugin file to avoid conflicts of variable names with Wordpress
-* updated webcam code to address createObjectURL Javascript error that prevents webcam feature to work in latest versions of browsers
-
-= 4.10.1 =
-* code modified so that vendor libraries are loaded only when necessary
-* improved process of deleting all plugin options
-* added honeypot field to userdata fields; this is a security feature, in replacement of captchas, invisible to users that prevents bots from uploading files
-* added attribute 'Consent Denial Rejects Upload' in uploader shortcode Personal Data tab to stop the upload if the consent answer is no, as well as 'Reject Message' attribute to customize the upload rejection message shown to the user
-* added attribute 'Do Not Remember Consent Answer' in uploader shortcode Personal Data tab to show the consent question every time (and not only the first time)
-* attribute 'Preselected Answer' in uploader shortcode Personal Data tab modified to be compatible with either checkbox or radio Consent Format
-* upload result message adjusted to show the correct upload status in case that files were uploaded but were not saved due to Personal Data policy
-* code improved for sftp uploads to handle PECL ssh2 bug #73597
-
-= 4.10.0 =
-* plugin code improved to support files containing single quote characters (') in their filename
-* corrected bug where plugin was deactivated after update
-
-= 4.9.1 =
-* added Maintenance action 'Purge All Data' that entirely erases the plugin from the website and deactivates it
-* added advanced option 'Hide Invalid Uploaded Files' so that Uploaded Files page in Dashboard can show only valid uploads
-* added advanced option 'Restrict Front-End Loading' to load the plugin only on specific pages or posts in order to reduce unnecessary workload on pages not containing the plugin
-* code improved for better operation of the plugin when the website works behind a proxy
-* added option in Clean Log to erase the files together with plugin data
-
-= 4.9.0 =
-* code further improved to reduce "Iptanus Server unreachable..." errors
-* checked Weglot Translate compatibility; /wp-admin/admin-ajax.php needs to be added to Exclusion URL list of Weglot configuration so that uploads can work
-* several significant additions in the Pro version, including Microsoft OneDrive integration
-
-= 4.8.0 =
-* added item in Admin Bar that displays number of new uploads and redirects to Uploaded Files Dashboard page
-* code improved in Uploaded Files Dashboard page so that download action directly downloads the file, instead of redirecting to File Browser
-* added Advanced option 'WFU_UPLOADEDFILES_COLUMNS' that controls the order and visibility of Uploaded Files Dashboard page columns
-* added Advanced option 'WFU_UPLOADEDFILES_ACTIONS' that controls the order and visibility of Uploaded Files Dashboard page file actions
-* added several filters in Uploaded Files Dashboard page to make it more customizable
-* PHP function redeclaration system significantly improved to support arguments by reference, execution after the original function and redeclaration of variables
-* code improved to reduce "Iptanus Server unreachable..." errors (better operation of verify_peer http context property)
-* added a link in Iptanus Unreachable Server error message to an Iptanus article describing how to resolve it
-
-= 4.7.0 =
-* added Uploaded Files top-level Dashboard menu item, showing all the uploaded files and highlighting the new ones
-* added Portuguese translation from Rui Alao
-* checked and verified compatibility with Gutenberg
-* plugin initialization actions moved to plugins_loaded filter
-* fixed bug clearing userdata fields when Select File is pressed
-* File Browser and View Log tables modified to become more responsive especially for small screens
-
-= 4.6.2 =
-* corrected consent_status warning when updating user profile and Personal Data is off
-* user fields code improved for better data autofill behaviour
-
-= 4.6.1 =
-* added uploader shortcode attribute 'resetmode' to control whether the upload form will be reset after an upload
-* added pagination in File Browser tab in Dashboard area of the plugin
-
-= 4.6.0 =
-* corrected slash (/) parse Javascript error near 'fakepath' appearring on some situations
-* added nonces in Maintenance Actions to increase security
-* improved code in View Log so that no links appear to invalid files
-* improved code in View Log so that when the admin opens a file link to view file details, 'go back' button will lead back to the View Log page and not to File Browser
-* improved code in 'Clean Log' button in Maintenance Actions in Dashboard area of the plugin, so that the admin can select the period of clean-up
-
-= 4.5.1 =
-* code improved in wfu_js_decode_obj function for better compatibility with Safari browser
-* code improved to sanitize all shortcode attributes before uploader form or file viewer is rendered
-* removed external references to code.jquery.com and cdnjs.cloudflare.com for better compliance with GDPR
-
-= 4.5.0 =
-* added basic compliance with GDPR
-* added several shortcode attributes to configure personal data consent appearance and behaviour
-* added area in User Profile from where users can review and change their consent status
-* added Personal Data option in Settings that enables personal data operations
-* added Personal Data tab in plugin's area in Dashboard from where administrators can export and erase users' personal data
-* corrected bug not accepting subfolder dimensions when subfolder element was active
-
-= 4.4.0 =
-* added alternative user state handler using DB Options table in order to overcome problems with session variables appearing on many web servers
-
-= 4.3.4 =
-* all Settings sanitized correctly to prevent XSS attacks - credits to ManhNho for mentioning this problem
-
-= 4.3.3 =
-* all shortcode attributes sanitized correctly to close a serious security hole - credits to ManhNho for mentioning this problem
-
-= 4.3.2 =
-* fixed bug in wfu_before_upload and wfu_after_upload filters that was breaking JS scripts if they contained a closing bracket ']' symbol
-
-= 4.3.1 =
-* added placeholder option in available label positions of additional fields; label will be the placeholder attribute of the field
-
-= 4.3.0 =
-* fixed bug where ftp credentials did not work when username or password contained (:) or (@) symbols
-* RegExp fix for wfu_js_decode_obj function for improved compatibility with caching plugins
-* corrected WFU_Original_Template::get_instance() method because it always returned the original class
-* View Log page improved so that displayed additional user fields of an uploaded file are not cropped
-
-= 4.2.0 =
-* changed logic of file sanitizer; dots in filename are by default converted to dashes, in order to avoid upload failures caused when the plugin detects double extensions
-* corrected bug where a Javascript error was generated when askforsubfolders was disabled and showtargetfolder was active
-* added css and js minifier in inline code
-* plugin modified so that the shortcodes render correctly either Javascript loads early (in header) or late (in footer)
-* plugin modified so that Media record is deleted when the associated uploaded file is deleted from plugin's database
-* corrected bug where some plugin images were not loaded while Relax CSS option was inactive
-
-= 4.1.0 =
-* changed logic of file sanitizer; dots in filename are by default converted to dashes, in order to avoid upload failures caused when the plugin detects double extensions
-* added advanced option WFU_SANITIZE_FILENAME_DOTS that determines whether file sanitizer will sanitize dots or not
-* timepicker script and style replaced by most recent version
-* timepicker script and style files removed from plugin and loaded from cdn
-* json2 script removed from plugin and loaded from Wordpress registered script
-* JQuery UI style updated to latest 1.12.1 minified version
-* added wfu_before_admin_scripts filter before loading admin scripts and styles in order to control incompatibilities
-* removed getElementsByClassName-1.0.1.js file from plugin, getElementsByClassName function was replaced by DOM querySelectorAll
-* corrected bug showing warning "Notice: Undefined variable: page_hook_suffix..." when a non-admin user opened Dashboard
-* corrected fatal error "func_get_args(): Can't be used as a function parameter" appearing in websites with PHP lower than 5.3
-* added _wfu_file_upload_hide_output filter that runs when plugin should not be shown (e.g. for users not inluded in uploadroles), in order to output custom HTML
-* corrected bug where email fields were always validated, even if validate option was not activated
-* corrected bug where number fields did not allow invalid characters, even if typehook option was not activated
-* corrected bug where email fields were not allowed to be ampty when validate option was activated
-* corrected error T_PAAMAYIM_NEKUDOTAYIM appearing when PHP version is lower than 5.3
-* corrected bug with random upload fails caused when params_index corresponds to more than one params
-
-= 4.0.1 =
-* translation of the plugin in Persian, kindly provided by Shahriyar Modami http://chabokgroup.com
-* corrected bug where notification email was not sending atachments
-* corrected bug not cleaning log in Maintenance Actions
-
-= 4.0.0 =
-* huge renovation of the plugin, the UI code has been rewritten to render based on templates
-* code modified so that it can correctly handle sites where content dir is explicitly defined
-* corrected bug in Dashboard file editor so that it can work when the website is installed in a subdirectory
-* corrected warnings showing when editing a file that was included in the plugin's database
-* added filter in get_posts so that it does not cause problems when there are too many pages/posts
-* bug fixes so that forcefilename works better and does not strip spaces in the filename
-* code improved to protect from hackers trying to use the plugin as email spammer
-* added advanced variable Force Email Notifications so that email can be sent even if no file was uploaded
-* corrected bug not showing sanitized filanames correctly in email
-* corrected bug so that dates show-up in local time and not in UTC in Log Viewer, File Browser and File Editor
-* fixed bug showing "Warning: Missing argument 2 for wpdb::prepare()" when cleaning up the log in Maintenance Actions
-* corrected bug where when configuring subfolders with visual editor the subfolder dialog showed unknown error
-* corrected bug where the Select File button was not locked during upload in case of classical HTML (no-ajax) uploads
-* added cancel button functionality for classic no-ajax uploads
-* added support for Secure FTP (sftp) using SSH2 library
-* successmessagecolor and waitmessagecolors attributes are hidden as they are no longer used
 
 == Upgrade Notice ==
 

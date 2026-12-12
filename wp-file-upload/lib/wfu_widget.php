@@ -58,7 +58,7 @@ class WFU_Widget extends WP_Widget {
 		$shortcode_attrs = ! empty( $instance['shortcode_attrs'] ) ? $instance['shortcode_attrs'] : '';
 		$shortcode_id = ! empty( $instance['shortcode_id'] ) ? $instance['shortcode_id'] : '';
 		if ( $shortcode_id == '' ) {
-			mt_srand((double)microtime()*1000000);
+			mt_srand((float)microtime()*1000000);
 			$shortcode_id = (string)mt_rand(1000, 9999);
 		}
 		?>
@@ -118,7 +118,7 @@ class WFU_Widget extends WP_Widget {
 		$_POST['widget-'.$this->id_base][$this->number]['shortcode_attrs'] = $shortcode_attrs;
 		$shortcode_id = ! empty( $instance['shortcode_id'] ) ? $instance['shortcode_id'] : '';
 		if ( $shortcode_id == '' ) {
-			mt_srand((double)microtime()*1000000);
+			mt_srand((float)microtime()*1000000);
 			$shortcode_id = (string)mt_rand(1000, 9999);
 		}
 		$_POST['widget-'.$this->id_base][$this->number]['shortcode_id'] = $shortcode_id;

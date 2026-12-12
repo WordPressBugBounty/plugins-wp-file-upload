@@ -947,18 +947,31 @@ function wfu_process_files($params, $method) {
 		
 		/* adjust message details and colors according to file result */
 		/* FileResult: A */
-		$search = array ('/%username%/', '/%useremail%/', '/%filename%/', '/%filepath%/');	 
-		$replace = array ($user_login, ( $user_email == "" ? "no email" : $user_email ), $only_filename, $target_path);
+		/* Build the placeholder map for message replacement. All placeholders
+		   are replaced in a SINGLE pass with strtr() (not sequential
+		   preg_replace) so that a value substituted for one placeholder - e.g.
+		   an attacker-controlled filename that itself contains the literal text
+		   "%filepath%" - can never be re-scanned and expanded by a later
+		   placeholder. The %filepath% value is also stripped of any FTP/SFTP
+		   credentials, so a remote-storage target URL can never disclose its
+		   username/password in a user-facing message. Fixes the unauthenticated
+		   credential disclosure reported by ibrahim through Patchstack. */
+		$msg_placeholders = array(
+			'%username%' => $user_login,
+			'%useremail%' => ( $user_email == "" ? "no email" : $user_email ),
+			'%filename%' => $only_filename,
+			'%filepath%' => wfu_hide_credentials_from_ftpurl($target_path)
+		);
 		if ( $file_output['message_type'] == "success" ) {
 			$success_count ++;
 			$color_array = explode(",", $params['successmessagecolors']);
 			$file_output['color'] = $color_array[0];
 			$file_output['bgcolor'] = $color_array[1];
 			$file_output['borcolor'] = $color_array[2];
-			$file_output['header'] = esc_html(preg_replace($search, $replace, $params['successmessage']));
+			$file_output['header'] = esc_html(strtr($params['successmessage'], $msg_placeholders));
 			/* prepare details of successful file upload, visible only to
 			   administrator */
-			$file_output['admin_messages'] = wfu_join_strings("<br />", preg_replace($search, $replace, wfu_unesc_percent(WFU_SUCCESSMESSAGE_DETAILS)), $file_output['admin_messages']);
+			$file_output['admin_messages'] = wfu_join_strings("<br />", strtr(wfu_unesc_percent(WFU_SUCCESSMESSAGE_DETAILS), $msg_placeholders), $file_output['admin_messages']);
 		}
 		/* FileResult: B */
 		elseif ( $file_output['message_type'] == "warning" ) {
@@ -967,10 +980,10 @@ function wfu_process_files($params, $method) {
 			$file_output['color'] = $color_array[0];
 			$file_output['bgcolor'] = $color_array[1];
 			$file_output['borcolor'] = $color_array[2];
-			$file_output['header'] = esc_html(preg_replace($search, $replace, ( $store_nothing ? wfu_unesc_percent(WFU_WARNINGMESSAGE_NOSAVE) : $params['warningmessage'] )));
+			$file_output['header'] = esc_html(strtr( ( $store_nothing ? wfu_unesc_percent(WFU_WARNINGMESSAGE_NOSAVE) : $params['warningmessage'] ), $msg_placeholders));
 			/* prepare and prepend details of successful file upload, visible
 			   only to administrator */
-			$file_output['admin_messages'] = wfu_join_strings("<br />", preg_replace($search, $replace, wfu_unesc_percent(WFU_SUCCESSMESSAGE_DETAILS)), $file_output['admin_messages']);
+			$file_output['admin_messages'] = wfu_join_strings("<br />", strtr(wfu_unesc_percent(WFU_SUCCESSMESSAGE_DETAILS), $msg_placeholders), $file_output['admin_messages']);
 		}
 		/* FileResult: C */
 		elseif ( substr($file_output['message_type'], 0, 5) == "error" ) {
@@ -979,10 +992,9 @@ function wfu_process_files($params, $method) {
 			$file_output['color'] = $color_array[0];
 			$file_output['bgcolor'] = $color_array[1];
 			$file_output['borcolor'] = $color_array[2];
-			$replace = array ($user_login, ( $user_email == "" ? "no email" : $user_email ), $only_filename, $target_path);
-			$file_output['header'] = esc_html(preg_replace($search, $replace, $params['errormessage']));
+			$file_output['header'] = esc_html(strtr($params['errormessage'], $msg_placeholders));
 			/* prepare and prepend details of failed file upload, visible only to administrator */
-			if ( !$nofileupload ) $file_output['admin_messages'] = wfu_join_strings("<br />", preg_replace($search, $replace, wfu_unesc_percent(WFU_FAILMESSAGE_DETAILS)), $file_output['admin_messages']);
+			if ( !$nofileupload ) $file_output['admin_messages'] = wfu_join_strings("<br />", strtr(wfu_unesc_percent(WFU_FAILMESSAGE_DETAILS), $msg_placeholders), $file_output['admin_messages']);
 		}
 
 		/* suppress again any admin messages if user is not administrator or

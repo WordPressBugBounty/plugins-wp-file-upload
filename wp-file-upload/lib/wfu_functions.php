@@ -357,8 +357,8 @@ function wfu_create_random_string($len, $hex = false) {
 	$max2 = strlen($base2) - 1;
 	$activatecode = '';
 	if ( WFU_VAR("WFU_ALTERNATIVE_RANDOMIZER") != "true" )
-		mt_srand((int)((double)microtime()*1000000));
-	else mt_srand((int)((double)substr(uniqid("", true), 15)));
+		mt_srand((int)((float)microtime()*1000000));
+	else mt_srand((int)((float)substr(uniqid("", true), 15)));
 	$is_first = true;
 	while (strlen($activatecode) < $len) {
 		if ( $is_first ) {
@@ -1429,8 +1429,8 @@ function wfu_array_sort_function_string_desc_with_id0($a, $b) {
  *         and 0 if they are equal.
  */
 function wfu_array_sort_function_numeric_asc($a, $b) {
-	$aa = (double)$a;
-	$bb = (double)$b;
+	$aa = (float)$a;
+	$bb = (float)$b;
 	if ( $aa < $bb ) return -1;
 	elseif ( $aa > $bb ) return 1;
 	else return 0;
@@ -1454,8 +1454,8 @@ function wfu_array_sort_function_numeric_asc($a, $b) {
  * @return int Returns -1 if a is less than b; 1 if a is greater.
  */
 function wfu_array_sort_function_numeric_asc_with_id0($a, $b) {
-	$aa = (double)$a["value"];
-	$bb = (double)$b["value"];
+	$aa = (float)$a["value"];
+	$bb = (float)$b["value"];
 	if ( $aa < $bb ) return -1;
 	elseif ( $aa > $bb ) return 1;
 	elseif ( (int)$a["id0"] < (int)$b["id0"] ) return -1;
@@ -1477,8 +1477,8 @@ function wfu_array_sort_function_numeric_asc_with_id0($a, $b) {
  *         and 0 if they are equal.
  */
 function wfu_array_sort_function_numeric_desc($a, $b) {
-	$aa = (double)$a;
-	$bb = (double)$b;
+	$aa = (float)$a;
+	$bb = (float)$b;
 	if ( $aa > $bb ) return -1;
 	elseif ( $aa < $bb ) return 1;
 	else return 0;
@@ -1502,8 +1502,8 @@ function wfu_array_sort_function_numeric_desc($a, $b) {
  * @return int Returns 1 if a is less than b; -1 if a is greater.
  */
 function wfu_array_sort_function_numeric_desc_with_id0($a, $b) {
-	$aa = (double)$a["value"];
-	$bb = (double)$b["value"];
+	$aa = (float)$a["value"];
+	$bb = (float)$b["value"];
 	if ( $aa > $bb ) return -1;
 	elseif ( $aa < $bb ) return 1;
 	elseif ( (int)$a["id0"] > (int)$b["id0"] ) return -1;
