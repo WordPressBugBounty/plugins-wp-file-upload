@@ -823,7 +823,12 @@ function wfu_sanitize_shortcode_array($attrs, $shortcode_tag) {
 					$new_value = wfu_sanitize_widgetid($value);
 					break;
 				case "path":
+					//collapse "." segments and duplicate slashes so that the
+					//path cannot hide its real target from the forbidden
+					//folder check; ".." is left for the existing handling
 					$new_value = wp_strip_all_tags($value);
+					$normalized = wfu_normalize_path($new_value, false);
+					if ( $normalized != "" || $new_value == "" ) $new_value = $normalized;
 					break;
 				case "link":
 					$new_value = sanitize_url($value);
@@ -2204,6 +2209,50 @@ function wfu_basedir($path) {
 }
 
 /**
+ * Normalize Path.
+ *
+ * This function canonicalizes a path as a pure string operation (it does not
+ * touch the filesystem, so it works for folders that do not exist yet). It
+ * collapses duplicate slashes and removes "." segments, so that e.g.
+ * "wp-content/./plugins//x" becomes "wp-content/plugins/x". If $resolve_dotdot
+ * is true, ".." segments are also resolved against the preceding segment
+ * (never going above the root). A scheme and host prefix, like the one of an
+ * FTP URL, is kept intact. Leading and trailing slashes are preserved.
+ * Backslashes are not converted, the caller should do it if needed.
+ *
+ * @since 5.3.6
+ *
+ * @param string $path The path to normalize.
+ * @param bool $resolve_dotdot Optional. Whether to resolve ".." segments.
+ *
+ * @return string The normalized path.
+ */
+function wfu_normalize_path($path, $resolve_dotdot = true) {
+	if ( !$path || $path == "" ) return $path;
+	//keep a scheme and host prefix (e.g. ftp://user:pass@host:21) intact
+	$prefix = "";
+	if ( preg_match('/^([a-z][a-z0-9+.\-]*:\/\/[^\/]*)(.*)$/i', $path, $matches) ) {
+		$prefix = $matches[1];
+		$path = $matches[2];
+	}
+	$leading = ( substr($path, 0, 1) == "/" );
+	$trailing = ( substr($path, -1) == "/" );
+	$parts = array();
+	foreach ( explode("/", $path) as $part ) {
+		if ( $part == "" || $part == "." ) continue;
+		if ( $part == ".." && $resolve_dotdot ) {
+			if ( count($parts) > 0 ) array_pop($parts);
+			continue;
+		}
+		$parts[] = $part;
+	}
+	$path = implode("/", $parts);
+	if ( $leading ) $path = "/".$path;
+	if ( $trailing && $path != "" && substr($path, -1) != "/" ) $path .= "/";
+	return $prefix.$path;
+}
+
+/**
  * Convert Absolute Path to Relative.
  *
  * This function converts an absolute path to relative one by removing the
@@ -2491,6 +2540,10 @@ function wfu_upload_plugin_full_path( $params ) {
 		$path =  str_replace('..', '', $path);
 		if ( substr($path, 0, 1) == "/" ) $path = substr($path, 1, strlen($path) - 1);
 		if ( substr($path, -1, 1) == "/" ) $path = substr($path, 0, strlen($path) - 1);
+		// collapse "." segments and duplicate slashes (e.g. "./plugins//x"
+		// becomes "plugins/x"), so that the path points visibly to its real
+		// target folder
+		$path = wfu_normalize_path($path, false);
 		/**
 		 * Customize Upload Path.
 		 *
@@ -6872,11 +6925,15 @@ function wfu_send_notification_email($user, $uploaded_file_paths, $userdata_fiel
 	//create necessary variables
 	$only_filename_list = "";
 	$target_path_list = "";
+	//the same list with any FTP credentials removed from the paths; this is
+	//the one that is inserted in the email
+	$safe_target_path_list = "";
 	foreach ( $uploaded_file_paths as $filepath ) {
 		$only_filename_list .= ( $only_filename_list == "" ? "" : ", " ).wfu_basename($filepath);
 		$target_path_list .= ( $target_path_list == "" ? "" : ", " ).$filepath;
+		$safe_target_path_list .= ( $safe_target_path_list == "" ? "" : ", " ).wfu_hide_credentials_from_ftpurl($filepath);
 	}
-	
+
 	//apply wfu_before_email_notification filter
 	$changable_data['recipients'] = $params["notifyrecipients"];
 	$changable_data['subject'] = $params["notifysubject"];
@@ -6923,7 +6980,9 @@ function wfu_send_notification_email($user, $uploaded_file_paths, $userdata_fiel
 		$notifyheaders = $ret_data['headers'];
 		$userdata_fields = $ret_data['user_data'];
 		$only_filename_list = $ret_data['filename'];
-		$target_path_list = $ret_data['filepath'];
+		//if the filter did not change the file paths, use the list without
+		//FTP credentials, so that they are never sent by email
+		$target_path_list = ( $ret_data['filepath'] === $target_path_list ? $safe_target_path_list : $ret_data['filepath'] );
 
 		if ( 0 == $user->ID ) {
 			$user_login = "guest";
@@ -6933,27 +6992,29 @@ function wfu_send_notification_email($user, $uploaded_file_paths, $userdata_fiel
 			$user_login = $user->user_login;
 			$user_email = $user->user_email;
 		}
-		$search = array ('/%useremail%/', '/%n%/', '/%dq%/', '/%brl%/', '/%brr%/');	 
-		$replace = array ($user_email, "\n", "\"", "[", "]");
-		foreach ( $userdata_fields as $userdata_key => $userdata_field ) { 
+		//variables are replaced with strtr() in a single pass, so that a
+		//replaced value (e.g. a file name or a userdata value supplied by the
+		//uploader) is never scanned again for other variables
+		$userdata_placeholders = array();
+		foreach ( $userdata_fields as $userdata_key => $userdata_field ) {
 			$ind = 1 + $userdata_key;
-			array_push($search, '/%userdata'.$ind.'%/');  
-			array_push($replace, $userdata_field["value"]);
-		}   
+			$userdata_placeholders['%userdata'.$ind.'%'] = (string)$userdata_field["value"];
+		}
+		$common_placeholders = array( '%n%' => "\n", '%dq%' => "\"", '%brl%' => "[", '%brr%' => "]" );
 //		$notifyrecipients =  trim(preg_replace('/%useremail%/', $user_email, $params["notifyrecipients"]));
-		$notifyrecipients =  preg_replace($search, $replace, $notifyrecipients);
-		$search = array ('/%n%/', '/%dq%/', '/%brl%/', '/%brr%/');	 
-		$replace = array ("\n", "\"", "[", "]");
-		$notifyheaders =  preg_replace($search, $replace, $notifyheaders);
-		$search = array ('/%username%/', '/%useremail%/', '/%filename%/', '/%filepath%/', '/%blogid%/', '/%pageid%/', '/%pagetitle%/', '/%n%/', '/%dq%/', '/%brl%/', '/%brr%/');	 
-		$replace = array ($user_login, ( $user_email == "" ? "no email" : $user_email ), $only_filename_list, $target_path_list, $blog_id, $params["pageid"], sanitize_text_field(get_the_title($params["pageid"])), "\n", "\"", "[", "]");
-		foreach ( $userdata_fields as $userdata_key => $userdata_field ) { 
-			$ind = 1 + $userdata_key;
-			array_push($search, '/%userdata'.$ind.'%/');  
-			array_push($replace, $userdata_field["value"]);
-		}   
-		$notifysubject = preg_replace($search, $replace, $notifysubject);
-		$notifymessage = preg_replace($search, $replace, $notifymessage);
+		$notifyrecipients = strtr($notifyrecipients, array_merge(array( '%useremail%' => (string)$user_email ), $common_placeholders, $userdata_placeholders));
+		$notifyheaders = strtr($notifyheaders, $common_placeholders);
+		$message_placeholders = array_merge(array(
+			'%username%'	=> (string)$user_login,
+			'%useremail%'	=> ( $user_email == "" ? "no email" : (string)$user_email ),
+			'%filename%'	=> (string)$only_filename_list,
+			'%filepath%'	=> (string)$target_path_list,
+			'%blogid%'		=> (string)$blog_id,
+			'%pageid%'		=> (string)$params["pageid"],
+			'%pagetitle%'	=> sanitize_text_field(get_the_title($params["pageid"]))
+		), $common_placeholders, $userdata_placeholders);
+		$notifysubject = strtr($notifysubject, $message_placeholders);
+		$notifymessage = strtr($notifymessage, $message_placeholders);
 
 		if ( $params["attachfile"] == "true" ) {
 			$notify_sent = wp_mail($notifyrecipients, $notifysubject, $notifymessage, $notifyheaders, $uploaded_file_paths); 

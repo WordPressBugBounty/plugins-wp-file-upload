@@ -697,12 +697,23 @@ function wfu_content_scan_heuristic_pattern($filepath, $filename) {
 function wfu_is_dir_blacklisted($dir) {
 	$a = func_get_args(); $a = WFU_FUNCTION_HOOK(__FUNCTION__, $a, $out); if (isset($out['vars'])) foreach($out['vars'] as $p => $v) $$p = $v; switch($a) { case 'R': return $out['output']; break; case 'D': die($out['output']); }
 	global $wfu_dir_blacklist;
-	//normalize and compare paths
-	$dir = strtolower(str_replace('\\', '/', $dir));
+	//code folders are forbidden too; they are calculated here and not in the
+	//global list because theme functions are not available when this file
+	//loads
+	$blacklist = $wfu_dir_blacklist;
+	if ( defined("WPMU_PLUGIN_DIR") ) $blacklist[] = WPMU_PLUGIN_DIR;
+	if ( function_exists("get_theme_root") ) $blacklist[] = get_theme_root();
+	if ( isset($GLOBALS['wp_theme_directories']) && is_array($GLOBALS['wp_theme_directories']) )
+		$blacklist = array_merge($blacklist, $GLOBALS['wp_theme_directories']);
+	//normalize and compare paths; "." and ".." segments and duplicate slashes
+	//are resolved first, so that e.g. "wp-content/./plugins/" cannot bypass
+	//the check
+	$dir = strtolower(wfu_normalize_path(str_replace('\\', '/', $dir)));
 	if ( substr($dir, -1) != '/' ) $dir .= '/';
 	$found = false;
-	foreach ( $wfu_dir_blacklist as $key => $item ) {
-		$item = strtolower(str_replace('\\', '/', $item));
+	foreach ( $blacklist as $key => $item ) {
+		if ( !is_string($item) || $item == "" ) continue;
+		$item = strtolower(wfu_normalize_path(str_replace('\\', '/', $item)));
 		if ( substr($item, -1) != '/' ) $item .= '/';
 		if ( substr($dir, 0, strlen($item)) == $item ) {
 			$found = true;

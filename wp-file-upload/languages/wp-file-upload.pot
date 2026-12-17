@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Iptanus File Upload\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 00:22+0200\n"
+"POT-Creation-Date: 2026-12-17 11:20+0200\n"
 "PO-Revision-Date: 2018-12-22 19:37+0200\n"
 "Last-Translator: nickboss <info@iptanus.com>\n"
 "Language-Team: Iptanus Team <info@iptanus.com>\n"
@@ -168,139 +168,139 @@ msgstr ""
 msgid "Release Notes"
 msgstr ""
 
-#: lib/wfu_admin.php:1034
+#: lib/wfu_admin.php:1050
 msgid ""
 "Has this plugin been useful? Please consider leaving a :review: on WordPress."
 "org - it helps more than you would think."
 msgstr ""
 
-#: lib/wfu_admin.php:1072
+#: lib/wfu_admin.php:1088
 msgid ""
 "This menu item exists to show the plugin's shortcode composer when editing "
 "pages or posts."
 msgstr ""
 
-#: lib/wfu_admin.php:1120
+#: lib/wfu_admin.php:1136
 msgid "Main"
 msgstr ""
 
-#: lib/wfu_admin.php:1121
+#: lib/wfu_admin.php:1137
 msgid "Settings"
 msgstr ""
 
-#: lib/wfu_admin.php:1129
+#: lib/wfu_admin.php:1145
 #, php-format
 msgid "You have %s unread notification"
 msgid_plural "You have %s unread notifications"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/wfu_admin.php:1130 lib/wfu_admin.php:1132
+#: lib/wfu_admin.php:1146 lib/wfu_admin.php:1148
 #: lib/wfu_admin_notifications.php:278 lib/wfu_attributes.php:162
 msgid "Notifications"
 msgstr ""
 
-#: lib/wfu_admin.php:1133
+#: lib/wfu_admin.php:1149
 msgid "File Browser"
 msgstr ""
 
-#: lib/wfu_admin.php:1133
+#: lib/wfu_admin.php:1149
 msgid "File browser"
 msgstr ""
 
-#: lib/wfu_admin.php:1134
+#: lib/wfu_admin.php:1150
 msgid "View Log"
 msgstr ""
 
-#: lib/wfu_admin.php:1134
+#: lib/wfu_admin.php:1150
 msgid "View log"
 msgstr ""
 
-#: lib/wfu_admin.php:1136 lib/wfu_admin_settings.php:211
+#: lib/wfu_admin.php:1152 lib/wfu_admin_settings.php:211
 #: lib/wfu_attributes.php:168
 msgid "Personal Data"
 msgstr ""
 
-#: lib/wfu_admin.php:1136
+#: lib/wfu_admin.php:1152
 msgid "Personal data"
 msgstr ""
 
-#: lib/wfu_admin.php:1138
+#: lib/wfu_admin.php:1154
 msgid "Maintenance Actions"
 msgstr ""
 
-#: lib/wfu_admin.php:1138
+#: lib/wfu_admin.php:1154
 msgid "Maintenance actions"
 msgstr ""
 
-#: lib/wfu_admin.php:1172
+#: lib/wfu_admin.php:1188
 msgid "Debug Logging is ON"
 msgstr ""
 
-#: lib/wfu_admin.php:1188
+#: lib/wfu_admin.php:1204
 msgid "Click to review it."
 msgstr ""
 
-#: lib/wfu_admin.php:1191
+#: lib/wfu_admin.php:1207
 msgid "error"
 msgstr ""
 
-#: lib/wfu_admin.php:1192
+#: lib/wfu_admin.php:1208
 msgid "warning"
 msgstr ""
 
-#: lib/wfu_admin.php:1193
+#: lib/wfu_admin.php:1209
 #, php-format
 msgid "You have unread %s notifications. Click to review them."
 msgstr ""
 
-#: lib/wfu_admin.php:1208
+#: lib/wfu_admin.php:1224
 msgid "Iptanus File Upload Control Panel"
 msgstr ""
 
-#: lib/wfu_admin.php:1334
+#: lib/wfu_admin.php:1350
 msgid "Uploader Instances"
 msgstr ""
 
-#: lib/wfu_admin.php:1415
+#: lib/wfu_admin.php:1431
 msgid "Press"
 msgstr ""
 
-#: lib/wfu_admin.php:1416
+#: lib/wfu_admin.php:1432
 #, php-format
 msgid "to get started and add the %s in a page"
 msgstr ""
 
-#: lib/wfu_admin.php:1417
+#: lib/wfu_admin.php:1433
 msgid "Add Plugin Instance"
 msgstr ""
 
-#: lib/wfu_admin.php:1417
+#: lib/wfu_admin.php:1433
 msgid "here"
 msgstr ""
 
-#: lib/wfu_admin.php:1421
+#: lib/wfu_admin.php:1437
 msgid "please wait..."
 msgstr ""
 
-#: lib/wfu_admin.php:1423
+#: lib/wfu_admin.php:1439
 #, php-format
 msgid "Add %s to"
 msgstr ""
 
-#: lib/wfu_admin.php:1423 lib/wfu_constants.php:53 lib/wfu_constants.php:232
+#: lib/wfu_admin.php:1439 lib/wfu_constants.php:53 lib/wfu_constants.php:232
 msgid "Page"
 msgstr ""
 
-#: lib/wfu_admin.php:1423
+#: lib/wfu_admin.php:1439
 msgid "Post"
 msgstr ""
 
-#: lib/wfu_admin.php:1436 lib/wfu_admin_browser.php:1468
+#: lib/wfu_admin.php:1452 lib/wfu_admin_browser.php:1468
 msgid "Ok"
 msgstr ""
 
-#: lib/wfu_admin.php:1437 lib/wfu_admin.php:1723 lib/wfu_admin_browser.php:716
+#: lib/wfu_admin.php:1453 lib/wfu_admin.php:1739 lib/wfu_admin_browser.php:716
 #: lib/wfu_admin_browser.php:800 lib/wfu_admin_browser.php:1023
 #: lib/wfu_admin_browser.php:1133 lib/wfu_admin_browser.php:1249
 #: lib/wfu_admin_browser.php:1469 lib/wfu_admin_composer.php:487
@@ -309,62 +309,62 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: lib/wfu_admin.php:1443
+#: lib/wfu_admin.php:1459
 msgid "ID"
 msgstr ""
 
 #. $echo_str .= "\n\t\t\t\t\t".'<td style="padding: 5px 5px 5px 10px; text-align:center;">'.$id.'</td>';
-#: lib/wfu_admin.php:1449 lib/wfu_admin.php:1492
+#: lib/wfu_admin.php:1465 lib/wfu_admin.php:1508
 msgid "Contained In"
 msgstr ""
 
-#: lib/wfu_admin.php:1452 lib/wfu_admin.php:1493
+#: lib/wfu_admin.php:1468 lib/wfu_admin.php:1509
 msgid "Page/Post Title"
 msgstr ""
 
-#: lib/wfu_admin.php:1455 lib/wfu_admin.php:1494
+#: lib/wfu_admin.php:1471 lib/wfu_admin.php:1510
 msgid "Shortcode"
 msgstr ""
 
-#: lib/wfu_admin.php:1468
+#: lib/wfu_admin.php:1484
 #, php-format
 msgid "ID: %s"
 msgstr ""
 
-#: lib/wfu_admin.php:1471
+#: lib/wfu_admin.php:1487
 msgid "Sidebar"
 msgstr ""
 
-#: lib/wfu_admin.php:1479
+#: lib/wfu_admin.php:1495
 #, php-format
 msgid "Instance #%s"
 msgstr ""
 
-#: lib/wfu_admin.php:1482
+#: lib/wfu_admin.php:1498
 msgid "Edit this shortcode"
 msgstr ""
 
-#: lib/wfu_admin.php:1482 lib/wfu_admin_composer.php:407
+#: lib/wfu_admin.php:1498 lib/wfu_admin_composer.php:407
 msgid "Edit"
 msgstr ""
 
-#: lib/wfu_admin.php:1486
+#: lib/wfu_admin.php:1502
 msgid "Delete this shortcode"
 msgstr ""
 
-#: lib/wfu_admin.php:1486 lib/wfu_admin.php:1722 lib/wfu_admin_browser.php:539
+#: lib/wfu_admin.php:1502 lib/wfu_admin.php:1738 lib/wfu_admin_browser.php:539
 #: lib/wfu_admin_browser.php:1022 lib/wfu_admin_notifications.php:288
 #: lib/wfu_admin_notifications.php:361 lib/wfu_constants.php:57
 msgid "Delete"
 msgstr ""
 
-#: lib/wfu_admin.php:1489 lib/wfu_admin_browser.php:408
+#: lib/wfu_admin.php:1505 lib/wfu_admin_browser.php:408
 #: lib/wfu_admin_browser.php:476 lib/wfu_admin_log.php:155
 #: lib/wfu_admin_notifications.php:365 lib/wfu_admin_uploadedfiles.php:335
 msgid "Show more details"
 msgstr ""
 
-#: lib/wfu_admin.php:1713 lib/wfu_admin_browser.php:702
+#: lib/wfu_admin.php:1729 lib/wfu_admin_browser.php:702
 #: lib/wfu_admin_browser.php:774 lib/wfu_admin_browser.php:1003
 #: lib/wfu_admin_browser.php:1118 lib/wfu_admin_browser.php:1229
 #: lib/wfu_admin_browser.php:1415 lib/wfu_admin_browser.php:1417
@@ -373,20 +373,20 @@ msgstr ""
 msgid "go back"
 msgstr ""
 
-#: lib/wfu_admin.php:1713 lib/wfu_admin_composer.php:165
+#: lib/wfu_admin.php:1729 lib/wfu_admin_composer.php:165
 msgid "Go to Main Menu"
 msgstr ""
 
-#: lib/wfu_admin.php:1715
+#: lib/wfu_admin.php:1731
 msgid "Delete Shortcode"
 msgstr ""
 
-#: lib/wfu_admin.php:1720
+#: lib/wfu_admin.php:1736
 #, php-format
 msgid "Are you sure that you want to delete shortcode for %s ?\""
 msgstr ""
 
-#: lib/wfu_admin.php:1720
+#: lib/wfu_admin.php:1736
 msgid "Position"
 msgstr ""
 
@@ -4354,11 +4354,11 @@ msgstr ""
 msgid "Are you sure you want to delete these files?"
 msgstr ""
 
-#: lib/wfu_constants.php:230 lib/wfu_functions.php:6761
+#: lib/wfu_constants.php:230 lib/wfu_functions.php:6814
 msgid "Bulk Actions"
 msgstr ""
 
-#: lib/wfu_constants.php:231 lib/wfu_functions.php:6765
+#: lib/wfu_constants.php:231 lib/wfu_functions.php:6818
 msgid "Apply"
 msgstr ""
 
@@ -6501,47 +6501,47 @@ msgid ""
 "policy) of the uploader shortcode."
 msgstr ""
 
-#: lib/wfu_functions.php:8174
+#: lib/wfu_functions.php:8235
 msgid "Iptanus File Upload Consent Status"
 msgstr ""
 
-#: lib/wfu_functions.php:8177
+#: lib/wfu_functions.php:8238
 msgid "Consent Status"
 msgstr ""
 
-#: lib/wfu_functions.php:8179
+#: lib/wfu_functions.php:8240
 msgid "You have given your consent to store personal data."
 msgstr ""
 
-#: lib/wfu_functions.php:8179
+#: lib/wfu_functions.php:8240
 msgid "You have denied to store personal data."
 msgstr ""
 
-#: lib/wfu_functions.php:8179
+#: lib/wfu_functions.php:8240
 msgid "You have not answered to consent yet."
 msgstr ""
 
-#: lib/wfu_functions.php:8185
+#: lib/wfu_functions.php:8246
 msgid "Change status to"
 msgstr ""
 
-#: lib/wfu_functions.php:8187
+#: lib/wfu_functions.php:8248
 msgid "No change"
 msgstr ""
 
-#: lib/wfu_functions.php:8189 lib/wfu_functions.php:8197
+#: lib/wfu_functions.php:8250 lib/wfu_functions.php:8258
 msgid "Revoke Consent"
 msgstr ""
 
-#: lib/wfu_functions.php:8190 lib/wfu_functions.php:8194
+#: lib/wfu_functions.php:8251 lib/wfu_functions.php:8255
 msgid "Clear Consent"
 msgstr ""
 
-#: lib/wfu_functions.php:8193 lib/wfu_functions.php:8198
+#: lib/wfu_functions.php:8254 lib/wfu_functions.php:8259
 msgid "Give Consent"
 msgstr ""
 
-#: lib/wfu_functions.php:8937
+#: lib/wfu_functions.php:8998
 msgid "Dismiss this notice."
 msgstr ""
 

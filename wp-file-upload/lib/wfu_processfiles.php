@@ -465,7 +465,7 @@ function wfu_process_files($params, $method) {
 						$ftps_not_supported = true;
 					}
 					/* Check if upload path is forbidden */
-					elseif ( wfu_is_dir_blacklisted( wfu_basedir($target_path) ) ) {		
+					elseif ( wfu_is_dir_blacklisted( wfu_normalize_path(wfu_basedir($target_path)) ) ) {
 						$upload_path_ok = false;
 						$upload_path_forbidden = true;
 					}

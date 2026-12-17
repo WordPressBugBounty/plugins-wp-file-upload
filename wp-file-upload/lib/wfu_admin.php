@@ -1010,6 +1010,22 @@ function wfu_manage_mainmenu($message = '') {
 	$rel_path = ABSWPFILEUPLOAD_DIR.'release_notes.txt';
 	$rel_notes = '';
 	if ( wfu_file_exists($rel_path, "wfu_manage_mainmenu") ) $rel_notes = file_get_contents($rel_path);
+	//the release notes are sanitized with an allowlist of only the tags and
+	//attributes they use, so that no script or event handler can run, even if
+	//the file is altered
+	$rel_notes_allowed = array(
+		'div' => array( 'class' => true, 'id' => true ),
+		'span' => array( 'class' => true, 'id' => true ),
+		'p' => array( 'class' => true, 'id' => true ),
+		'strong' => array( 'class' => true ),
+		'a' => array( 'href' => true, 'class' => true, 'target' => true ),
+		'label' => array( 'class' => true, 'for' => true ),
+		'input' => array( 'type' => true, 'id' => true, 'class' => true ),
+		'svg' => array( 'xmlns' => true, 'viewbox' => true, 'width' => true, 'height' => true ),
+		'rect' => array( 'x' => true, 'y' => true, 'fill' => true, 'width' => true, 'height' => true ),
+		'path' => array( 'd' => true )
+	);
+	$rel_notes = wp_kses($rel_notes, $rel_notes_allowed);
 	$echo_str .= "\n\t\t\t\t\t\t".'<div style="text-align:justify;">'.$rel_notes.'</div>';
 	$echo_str .= "\n\t\t\t\t\t".'</td>';
 	$echo_str .= "\n\t\t\t\t".'</tr>';

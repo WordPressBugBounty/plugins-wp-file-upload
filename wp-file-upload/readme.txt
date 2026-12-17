@@ -4,7 +4,7 @@ Donate link: https://www.iptanus.com/pricing/?utm_source=wporg&utm_medium=readme
 Tags: file upload, upload form, front end upload, user uploads, webcam
 Requires at least: 3.0
 Tested up to: 7.2
-Stable tag: 5.3.5
+Stable tag: 5.3.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,11 @@ Please report security bugs found in the source code of the Iptanus File Upload 
 8. Browse and search uploaded files from the WordPress dashboard.
 
 == Changelog ==
+
+= 5.3.6 =
+* fixed a security issue, reported by nizar yart (D3dC0d) through Patchstack, where a user with Contributor-level access could use a specially crafted upload path to bypass the upload folder restrictions, overwrite a file of the plugin and run scripts in the browser of an administrator opening the plugin's settings page
+* upload folder restrictions now also cover the must-use plugins and the themes folders
+* fixed a security issue, reported by Priyanshu Kumar Thakur, where FTP credentials could be included in the notification email sent to the uploader, when files are uploaded to an FTP server
 
 = 5.3.5 =
 * fixed a security issue, reported by ibrahim through Patchstack, where, when the uploader was configured to store files on a remote FTP, FTPS or SFTP server, the credentials of that server could be disclosed in the uploader's response to an unauthenticated visitor

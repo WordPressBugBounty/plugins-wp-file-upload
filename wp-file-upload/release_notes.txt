@@ -1,6 +1,6 @@
 <!--  -->
 <div class="wfu-releasenotes-container">
-	<p class="wfu-releasenotes-summary"><strong>Version 5.3.5</strong> is a security release. It fixes an issue, affecting uploaders configured to store files on a remote FTP, FTPS or SFTP server, where the credentials of that server could be disclosed in the uploader's response to an unauthenticated visitor. Updating is strongly recommended.</p>
+	<p class="wfu-releasenotes-summary"><strong>Version 5.3.6</strong> is a security release. It fixes an issue where a user with Contributor-level access could use a specially crafted upload path to bypass the upload folder restrictions, overwrite a file of the plugin and run scripts in the browser of an administrator, and an issue where FTP credentials could be included in the notification email sent to the uploader. Updating is strongly recommended.</p>
 	<p class="wfu-releasenotes-footer">For more details about this version's changes please visit the <strong>Release Notes</strong> of the plugin's <a href="https://www.iptanus.com/wordpress-plugins/iptanus-file-upload/?utm_source=plugin&amp;utm_medium=release_notes">support page</a>.</p>
 </div>
 <!--  -->
